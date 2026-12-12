@@ -190,12 +190,14 @@
     .footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 2px 0;color:var(--cyan-muted);font-size:.76rem;font-weight:300;text-shadow:0 0 3px rgba(125,247,255,.20),0 0 7px rgba(125,247,255,.05)}
     .footer a{color:var(--orange);text-decoration:none;font-weight:400;text-shadow:var(--orange-glow)}
 
+    @media(min-width:981px){.newsgrid>.brief:nth-last-child(-n+3){grid-column:span 4}}
     @media(max-width:980px){
       .masthead{grid-template-columns:1fr;align-items:start;text-align:left}.title{text-align:left}.datecode{text-align:left}
       .ticker{grid-template-columns:repeat(2,1fr)}.ticker div:nth-child(2){border-right:0;box-shadow:inset 0 -4px 9px -8px rgba(125,247,255,.34),0 4px 9px -8px rgba(125,247,255,.34)}.ticker div:nth-child(-n+2){border-bottom:1px solid var(--cyan-line)}
       .lead,.secondary{grid-column:span 12}.lead{border-right:0}.secondary{border-right:0}.brief{grid-column:span 6}.brief:nth-of-type(4){border-right:0}
     }
     @media(max-width:650px){
+      body.holo-on .paper-stage{max-height:6000px}
       .shell{width:min(100% - 16px,1320px)}.topbar{align-items:flex-start}.nav{justify-content:flex-end}
       .ticker{grid-template-columns:1fr}.ticker div{border-right:0;border-bottom:1px solid var(--cyan-line);box-shadow:inset 0 -4px 9px -8px rgba(125,247,255,.36),0 4px 9px -8px rgba(125,247,255,.36)}.ticker div:last-child{border-bottom:0;box-shadow:none}
       .lead,.secondary,.brief{grid-column:span 12;border-right:0;min-height:auto}.masthead,.story{padding:18px}
@@ -239,7 +241,7 @@
 
           <section class="ticker" aria-label="System summary">
             <div><span>Display</span><b>Unified Panel</b></div>
-            <div><span>Visible Projects</span><b>11</b></div>
+            <div><span>Visible Projects</span><b>13</b></div>
             <div><span>Palette</span><b>Turquoise / Orange</b></div>
             <div><span>Backdrop</span><b>Outer Space</b></div>
           </section>
@@ -332,6 +334,22 @@
               <p class="dek">Neuroscience, scientific communication, relationship development, business outreach, and territory-ready experience.</p>
               <div class="meta">Live now // View portfolio →</div>
             </a>
+
+            <a class="story brief link" href="/from-ground-up/">
+              <div class="eyebrow">Brief 12 // Construction Mentorship</div>
+              <h3>Urban GC, Inc. — Mentee</h3>
+              <div class="rule"></div>
+              <p class="dek">Learning construction project management through mentorship at Urban GC, Inc. Explore <strong>From Ground Up</strong>, an independent interactive training simulator covering NYC construction, permits, drainage, safety, and project coordination.</p>
+              <div class="meta">Playable now // From Ground Up →</div>
+            </a>
+
+            <article class="story brief">
+              <div class="eyebrow">Brief 13 // Professional Training Services</div>
+              <h3>Medical Office Documentation Training</h3>
+              <div class="rule"></div>
+              <p class="dek">Practical training for medical office documentation officers and administrative staff: referral processing and tracking, NextGen EHR workflows, medical records organization and filing, and fulfilling authorized records requests with attention to privacy, accuracy, and office procedures.</p>
+              <div class="meta">Training services // Medical office operations</div>
+            </article>
 
           </section>
 
