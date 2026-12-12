@@ -101,7 +101,7 @@
       filter:brightness(2.25) drop-shadow(0 0 12px rgba(125,247,255,.75));
       transition:max-height 1.15s cubic-bezier(.18,.78,.2,1),transform .8s cubic-bezier(.18,.78,.2,1),opacity .35s ease,filter .9s ease;
     }
-    body.holo-on .paper-stage{max-height:3200px;opacity:1;transform:scaleX(1);filter:drop-shadow(0 0 7px rgba(125,247,255,.24)) drop-shadow(0 0 16px rgba(125,247,255,.07))}
+    body.holo-on .paper-stage{max-height:6000px;opacity:1;transform:scaleX(1);filter:drop-shadow(0 0 7px rgba(125,247,255,.24)) drop-shadow(0 0 16px rgba(125,247,255,.07))}
     .paper{
       position:relative;overflow:hidden;border:1px solid rgba(125,247,255,.38);
       background:linear-gradient(180deg,rgba(7,27,42,.43),rgba(4,15,26,.58));
@@ -167,7 +167,7 @@
     .lead{grid-column:span 7;min-height:272px}
     .secondary{grid-column:span 5;min-height:272px;border-right:0}
     .brief{grid-column:span 3;min-height:168px}
-    .brief:nth-of-type(4){border-right:0}
+    .newsgrid>.brief:nth-child(4n+2){border-right:0}
     .story .eyebrow{color:var(--orange);font-size:.66rem;text-transform:uppercase;letter-spacing:.22em;font-weight:500;margin-bottom:10px;text-shadow:var(--orange-glow)}
     .story h2,.story h3{margin:0;color:var(--cyan);font-weight:400;letter-spacing:.015em;text-shadow:0 0 4px rgba(125,247,255,.36),0 0 9px rgba(125,247,255,.09)}
     .story h2{font-size:clamp(2rem,4.3vw,4rem);line-height:1.02;max-width:760px}
@@ -176,9 +176,12 @@
     .lead .dek{font-size:1rem}.secondary .dek{font-size:.94rem}.brief .dek{font-size:.86rem;line-height:1.55}
     .rule{width:78px;height:1px;background:var(--orange);box-shadow:0 0 7px rgba(255,171,82,.36),0 0 14px rgba(255,171,82,.09);margin:16px 0 0}
     .meta{margin-top:auto;padding-top:16px;color:var(--orange);font-size:.67rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;text-shadow:var(--orange-glow)}
+    .story.secondary{display:flex;flex-direction:column}
     .story.link{display:flex;flex-direction:column;color:inherit;text-decoration:none}
     .story.link:hover{background:linear-gradient(180deg,rgba(125,247,255,.04),rgba(255,171,82,.028))}
     .story.link:hover h2,.story.link:hover h3{color:var(--orange-2);text-shadow:0 0 4px rgba(255,171,82,.48),0 0 10px rgba(255,171,82,.12)}
+    .lead .eyebrow{display:inline-block;align-self:flex-start;border:1px solid var(--orange-line);padding:6px 9px;background:rgba(255,171,82,.09);letter-spacing:.17em}
+    .secondary h2{font-size:clamp(1.75rem,3vw,2.85rem)}
     .lead::after{content:"01";position:absolute;right:18px;top:14px;color:rgba(125,247,255,.09);font-size:5rem;font-weight:400;line-height:1;pointer-events:none;text-shadow:0 0 7px rgba(125,247,255,.12)}
     .secondary::after{content:"02";position:absolute;right:16px;top:14px;color:rgba(255,171,82,.08);font-size:4rem;font-weight:400;line-height:1;pointer-events:none;text-shadow:0 0 7px rgba(255,171,82,.11)}
 
@@ -194,7 +197,7 @@
     @media(max-width:980px){
       .masthead{grid-template-columns:1fr;align-items:start;text-align:left}.title{text-align:left}.datecode{text-align:left}
       .ticker{grid-template-columns:repeat(2,1fr)}.ticker div:nth-child(2){border-right:0;box-shadow:inset 0 -4px 9px -8px rgba(125,247,255,.34),0 4px 9px -8px rgba(125,247,255,.34)}.ticker div:nth-child(-n+2){border-bottom:1px solid var(--cyan-line)}
-      .lead,.secondary{grid-column:span 12}.lead{border-right:0}.secondary{border-right:0}.brief{grid-column:span 6}.brief:nth-of-type(4){border-right:0}
+      .lead,.secondary{grid-column:span 12}.lead{border-right:0}.secondary{border-right:0}.brief{grid-column:span 6}.newsgrid>.brief:nth-child(2n+2){border-right:0}
     }
     @media(max-width:650px){
       body.holo-on .paper-stage{max-height:6000px}
@@ -247,24 +250,40 @@
           </section>
 
           <section class="newsgrid" id="projects">
-            <a class="story lead link" href="https://pkconnection.org" target="_blank" rel="noopener">
-              <div class="eyebrow">Lead Story // Community</div>
-              <h2>PK Connection</h2>
+            <a class="story lead link" href="/from-ground-up/">
+              <div class="eyebrow">Breaking News // Construction Mentorship</div>
+              <h2>Urban GC, Inc. — Mentee</h2>
+              <div class="rule"></div>
+              <p class="dek">A new chapter in construction project management begins with mentorship at Urban GC, Inc. To support this journey, <strong>From Ground Up</strong> is an independent, interactive learning simulator exploring NYC construction, permits, drainage, site safety, and project coordination.</p>
+              <div class="meta">Latest dispatch // Play From Ground Up →</div>
+            </a>
+
+            <article class="story secondary">
+              <div class="eyebrow">Career Update // Consulting &amp; Entrepreneurship</div>
+              <h2>From Doctor’s Assistant to Independent Consultant</h2>
+              <div class="rule"></div>
+              <p class="dek">Transitioning away from work as a doctor’s assistant and exploring the possibility of launching an independent medical office consulting and training business. Proposed services include training medical documentation officers and administrative staff in referral processing and tracking, NextGen EHR workflows, medical records organization and filing, and fulfilling authorized records requests with attention to privacy and accuracy.</p>
+              <div class="meta">Business concept // In development</div>
+            </article>
+
+            <a class="story brief link" href="https://pkconnection.org" target="_blank" rel="noopener">
+              <div class="eyebrow">Brief 03 // Community</div>
+              <h3>PK Connection</h3>
               <div class="rule"></div>
               <p class="dek">A shared space for pastor’s kids centered on belonging, welcome, and the freedom to enter without over-explaining.</p>
               <div class="meta">Live now // Open project →</div>
             </a>
 
-            <a class="story secondary link" href="https://k-crunchies.com" target="_blank" rel="noopener">
-              <div class="eyebrow">Feature 02 // Food Venture</div>
-              <h2>K-Crunchies</h2>
+            <a class="story brief link" href="https://k-crunchies.com" target="_blank" rel="noopener">
+              <div class="eyebrow">Brief 04 // Food Venture</div>
+              <h3>K-Crunchies</h3>
               <div class="rule"></div>
               <p class="dek">Korean sweet crispy chicken, made in Flushing with an irresistibly crunchy bite.</p>
               <div class="meta">Live now // Visit site →</div>
             </a>
 
             <article class="story brief">
-              <div class="eyebrow">Brief 03 // Creative Studio</div>
+              <div class="eyebrow">Brief 05 // Creative Studio</div>
               <h3>JEBATO Studios</h3>
               <div class="rule"></div>
               <p class="dek">An independent studio for original games, digital worlds, and creative experiments.</p>
@@ -272,7 +291,7 @@
             </article>
 
             <article class="story brief">
-              <div class="eyebrow">Brief 04 // Tutoring</div>
+              <div class="eyebrow">Brief 06 // Tutoring</div>
               <h3>EBATO Academies</h3>
               <div class="rule"></div>
               <p class="dek">Personal tutoring and academic coaching that makes difficult subjects clear, practical, and achievable.</p>
@@ -280,7 +299,7 @@
             </article>
 
             <a class="story brief link" href="/strike-vector/">
-              <div class="eyebrow">Brief 05 // Tactical Shooter</div>
+              <div class="eyebrow">Brief 07 // Tactical Shooter</div>
               <h3>STRIKE VECTOR</h3>
               <div class="rule"></div>
               <p class="dek">A fast-paced survival shooter with one evolving modular firearm, destructible cover, and a zoomable weapon upgrade web.</p>
@@ -288,7 +307,7 @@
             </a>
 
             <article class="story brief">
-              <div class="eyebrow">Brief 06 // Game Prototype</div>
+              <div class="eyebrow">Brief 08 // Game Prototype</div>
               <h3>Coin Soccer</h3>
               <div class="rule"></div>
               <p class="dek">A phone-first coin-flick soccer game built around gate-making, keepers, physics, and simple competitive fun.</p>
@@ -296,7 +315,7 @@
             </article>
 
             <a class="story brief link" href="/vocal-coach/">
-              <div class="eyebrow">Brief 07 // Voice Lab</div>
+              <div class="eyebrow">Brief 09 // Voice Lab</div>
               <h3>Digital Vocal Coach</h3>
               <div class="rule"></div>
               <p class="dek">Live microphone pitch tracking, target-tone training, frequency presets, harmony analysis, and guided melody practice.</p>
@@ -304,7 +323,7 @@
             </a>
 
             <a class="story brief link" href="/harmonic-lab/">
-              <div class="eyebrow">Brief 08 // Harmonic Systems</div>
+              <div class="eyebrow">Brief 10 // Harmonic Systems</div>
               <h3>Harmonic Frequency Lab</h3>
               <div class="rule"></div>
               <p class="dek">Build root-based intervals, extended harmonies, chord stacks, and independent frequency drones, then play the whole system together.</p>
@@ -312,7 +331,7 @@
             </a>
 
             <article class="story brief">
-              <div class="eyebrow">Brief 09 // Future Project</div>
+              <div class="eyebrow">Brief 11 // Future Project</div>
               <h3>Tillows.com</h3>
               <div class="rule"></div>
               <p class="dek">A reserved slot for Tillows.com, ready to activate when it becomes a live destination.</p>
@@ -320,7 +339,7 @@
             </article>
 
             <a class="story brief link" href="/teaching-portfolio/">
-              <div class="eyebrow">Brief 10 // Professional Portfolio</div>
+              <div class="eyebrow">Brief 12 // Professional Portfolio</div>
               <h3>Science Teaching Portfolio</h3>
               <div class="rule"></div>
               <p class="dek">Teaching philosophy, classroom experience, inquiry-based science lessons, observation evidence, and student voice.</p>
@@ -328,28 +347,12 @@
             </a>
 
             <a class="story brief link" href="/pharma-sales/">
-              <div class="eyebrow">Brief 11 // Career Portfolio</div>
+              <div class="eyebrow">Brief 13 // Career Portfolio</div>
               <h3>Pharmaceutical Sales</h3>
               <div class="rule"></div>
               <p class="dek">Neuroscience, scientific communication, relationship development, business outreach, and territory-ready experience.</p>
               <div class="meta">Live now // View portfolio →</div>
             </a>
-
-            <a class="story brief link" href="/from-ground-up/">
-              <div class="eyebrow">Brief 12 // Construction Mentorship</div>
-              <h3>Urban GC, Inc. — Mentee</h3>
-              <div class="rule"></div>
-              <p class="dek">Learning construction project management through mentorship at Urban GC, Inc. Explore <strong>From Ground Up</strong>, an independent interactive training simulator covering NYC construction, permits, drainage, safety, and project coordination.</p>
-              <div class="meta">Playable now // From Ground Up →</div>
-            </a>
-
-            <article class="story brief">
-              <div class="eyebrow">Brief 13 // Professional Training Services</div>
-              <h3>Medical Office Documentation Training</h3>
-              <div class="rule"></div>
-              <p class="dek">Practical training for medical office documentation officers and administrative staff: referral processing and tracking, NextGen EHR workflows, medical records organization and filing, and fulfilling authorized records requests with attention to privacy, accuracy, and office procedures.</p>
-              <div class="meta">Training services // Medical office operations</div>
-            </article>
 
           </section>
 
