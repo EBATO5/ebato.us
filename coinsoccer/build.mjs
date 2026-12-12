@@ -460,5 +460,7 @@ replaceRequired(
 await writeFile('dist/app.js', source, 'utf8');
 await copyFile('index.html', 'dist/index.html');
 await copyFile('style.css', 'dist/style.css');
+await copyFile('privacy.html', 'dist/privacy.html');
+await copyFile('ads.txt', 'dist/ads.txt');
 
 console.log(`Coin Soccer bundle built: ${source.length} bytes`);
