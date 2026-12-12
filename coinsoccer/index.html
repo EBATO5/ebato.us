@@ -13,8 +13,40 @@ html,body{font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,s
 .version,.startVersion{font-weight:400}
 strong{font-weight:500}
 </style>
+<meta name="google-adsense-account" content="ca-pub-4602141689236216">
+<style id="coin-ad-layout">
+/* Ad-free by default. Preview is a layout test only: no ad requests. */
+#coin-page{height:100%;min-width:0}
+#coin-page>#wrap{min-width:0}
+.coin-ad-placement{display:none}
+.coin-privacy-link{font-size:12px;color:#b8d5ef;text-decoration:underline;padding:5px 8px}
+.coin-ad-placeholder{display:grid;place-content:center;text-align:center;gap:5px;border:1px dashed #64748b;background:#111e2b;color:#b6c6d8;font:12px/1.4 system-ui,sans-serif;pointer-events:none}
+.coin-ad-placeholder small{font-size:10px}
+@media(min-width:1360px) and (min-height:650px){
+  html.coin-ad-preview #coin-page{display:grid;grid-template-columns:160px minmax(0,720px) 160px;column-gap:150px;justify-content:center;align-items:center;height:100dvh}
+  html.coin-ad-preview #coin-page>#wrap{height:100%;grid-column:2;grid-row:1}
+  html.coin-ad-preview .coin-ad-side{display:flex;justify-content:center;align-items:center;grid-row:1}
+  html.coin-ad-preview #coin-ad-left{grid-column:1}
+  html.coin-ad-preview #coin-ad-right{grid-column:3}
+  #coin-ad-left .coin-ad-placeholder{width:150px;height:600px}
+  #coin-ad-right .coin-ad-placeholder{width:160px;height:600px}
+}
+@media(min-width:320px) and (max-width:767px){
+  html.coin-ad-preview,html.coin-ad-preview body{height:auto;min-height:100%;overflow-y:auto}
+  html.coin-ad-preview #coin-page{height:auto}
+  html.coin-ad-preview #coin-page>#wrap{height:100dvh}
+  html.coin-ad-preview #coin-ad-mobile{display:flex;justify-content:center;padding:150px 0 max(12px,env(safe-area-inset-bottom));}
+  #coin-ad-mobile .coin-ad-placeholder{width:320px;height:50px}
+}
+</style>
+<script>if(new URLSearchParams(location.search).get('adpreview')==='1')document.documentElement.classList.add('coin-ad-preview');</script>
 </head>
 <body>
+<div id="coin-page">
+<aside id="coin-ad-left" class="coin-ad-placement coin-ad-side" aria-label="Advertisement layout preview">
+  <div class="coin-ad-placeholder">Advertisement preview<small>150 × 600 · No live ad</small></div>
+  <template id="coin-ad-template-left"><ins class="adsbygoogle" style="display:inline-block;width:150px;height:600px" data-ad-client="ca-pub-4602141689236216" data-ad-slot="8110625857"></ins></template>
+</aside>
 <div id="wrap">
 <header>
 <div>
@@ -38,7 +70,17 @@ strong{font-weight:500}
 <button id="helpBtn">Help / Rules</button>
 <button class="primary" id="onlineBtn">Play Online</button>
 <button id="restart">Restart Game</button>
+<a class="coin-privacy-link" href="privacy.html" target="_blank" rel="noopener">Privacy</a>
 </footer>
+</div>
+<aside id="coin-ad-right" class="coin-ad-placement coin-ad-side" aria-label="Advertisement layout preview">
+  <div class="coin-ad-placeholder">Advertisement preview<small>160 × 600 · No live ad</small></div>
+  <template id="coin-ad-template-right"><ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-4602141689236216" data-ad-slot="7346666532"></ins></template>
+</aside>
+<aside id="coin-ad-mobile" class="coin-ad-placement coin-ad-bottom" aria-label="Advertisement layout preview">
+  <div class="coin-ad-placeholder">Advertisement preview<small>320 × 50 · No live ad</small></div>
+  <template id="coin-ad-template-mobile"><ins class="adsbygoogle" style="display:inline-block;width:320px;height:50px" data-ad-client="ca-pub-4602141689236216" data-ad-slot="6522212012"></ins></template>
+</aside>
 </div>
 
 <!-- Internal game-rules control. The visible Difficulty button opens the popup below. -->
@@ -51,6 +93,7 @@ strong{font-weight:500}
 <div class="startKicker">Choose Match</div>
 <h1 id="startTitle">⚽ Coin Soccer <span class="startVersion">v0.6.0</span></h1>
 <p>How do you want to play?</p>
+<p><a class="coin-privacy-link" href="privacy.html" target="_blank" rel="noopener">Privacy notice</a></p>
 <div class="startChoices">
 <button class="startChoice primaryChoice" id="startVsComputer" type="button"><strong>1. VS COMPUTER</strong><span>Play against the standard Coin Soccer AI.</span></button>
 <button class="startChoice" id="startOnline" type="button"><strong>2. ONLINE</strong><span>Create or join a lobby with another player.</span></button>
